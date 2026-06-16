@@ -7,6 +7,11 @@
 
 RouteLLM Chat is an intelligent AI chat application that automatically decides whether a prompt should be handled by a cost-effective open model or a stronger OpenAI model. It uses RouteLLM's Model Forwarding router to balance quality and cost, then shows exactly which model answered each message with clear model badges.
 
+The repository includes two implementations:
+
+- **Streamlit app:** `main.py`, matching the original Python RouteLLM workflow.
+- **Hosted web app:** `app/`, a Next.js implementation with a server-side MF router port that uses the exported RouteLLM checkpoint and OpenAI embeddings.
+
 **Live project website:** https://tirth1263.github.io/route-llm-chat/  
 **Repository:** https://github.com/tirth1263/route-llm-chat
 
@@ -73,14 +78,16 @@ flowchart LR
 
 ## Quick Start
 
-### 1. Clone the Repository
+### Streamlit App
+
+#### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/tirth1263/route-llm-chat.git
 cd route-llm-chat
 ```
 
-### 2. Install Dependencies
+#### 2. Install Dependencies
 
 Using `uv`:
 
@@ -102,7 +109,7 @@ On macOS or Linux, activate the virtual environment with:
 source .venv/bin/activate
 ```
 
-### 3. Configure Environment Variables
+#### 3. Configure Environment Variables
 
 Create a `.env` file in the project root:
 
@@ -120,13 +127,27 @@ ROUTELLM_STRONG_MODEL=gpt-4o-mini
 ROUTELLM_WEAK_MODEL=nebius/meta-llama/Meta-Llama-3.1-70B-Instruct
 ```
 
-### 4. Run the Application
+#### 4. Run the Application
 
 ```bash
 streamlit run main.py
 ```
 
 The app opens in your browser. Add your API keys in the sidebar if you did not set them in `.env`.
+
+### Hosted Web App
+
+The Next.js version mirrors the screenshot-style UI and can be deployed to a serverless host that supports Next.js API routes.
+
+```bash
+npm install
+npm run build
+npm run start
+```
+
+Unlike the Streamlit app, the hosted web app does not require provider keys in deployment environment variables. Users enter their OpenAI and Nebius keys in the sidebar; the keys are sent to the server route for the current request and are not stored by the app.
+
+The hosted router implementation exports RouteLLM's `routellm/mf_gpt4_augmented` checkpoint into `lib/mf-gpt4-augmented.json` and reproduces the MF routing score with the same checkpoint weights.
 
 ## Streamlit Secrets
 
@@ -226,6 +247,13 @@ RouteLLM routes based on its learned model preference signal and your threshold.
 ```text
 route-llm-chat/
 |-- main.py
+|-- app/
+|   |-- api/chat/route.js
+|   |-- layout.js
+|   |-- page.js
+|   `-- styles.css
+|-- lib/mf-gpt4-augmented.json
+|-- package.json
 |-- requirements.txt
 |-- pyproject.toml
 |-- .env.example

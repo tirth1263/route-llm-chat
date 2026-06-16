@@ -1,0 +1,21 @@
+{
+  "name": "route-llm-chat-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^15.4.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.30.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
+  }
+}
