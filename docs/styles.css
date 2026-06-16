@@ -1,0 +1,365 @@
+:root {
+  --ink: #111827;
+  --muted: #5d6c83;
+  --line: rgba(17, 24, 39, 0.14);
+  --paper: #ffffff;
+  --mist: #eef4fb;
+  --blue: #667eea;
+  --purple: #764ba2;
+  --green: #1f9d72;
+  --amber: #c97921;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f7f9fc;
+}
+
+a {
+  color: inherit;
+}
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  color: #fff;
+  background: linear-gradient(180deg, rgba(7, 13, 28, 0.82), rgba(7, 13, 28, 0));
+}
+
+.brand {
+  font-weight: 900;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  font-size: 0.92rem;
+}
+
+nav a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+.hero {
+  min-height: 86vh;
+  display: grid;
+  align-items: end;
+  background:
+    linear-gradient(90deg, rgba(6, 11, 25, 0.88) 0%, rgba(6, 11, 25, 0.66) 42%, rgba(6, 11, 25, 0.2) 100%),
+    url("assets/app-preview.png") center / cover no-repeat;
+  color: #fff;
+}
+
+.hero-overlay {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 8rem 0 8vh;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.4rem, 12vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.hero-copy {
+  max-width: 680px;
+  margin: 1.2rem 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.button.primary {
+  background: #fff;
+  color: var(--ink);
+}
+
+.button.secondary {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.band {
+  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+}
+
+.inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.summary {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summary-grid div {
+  border-left: 4px solid var(--green);
+  padding: 0.35rem 0 0.35rem 0.85rem;
+}
+
+.metric-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.summary strong {
+  display: block;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.light {
+  background: #f7f9fc;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+h2 {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.72;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.feature-list article {
+  min-height: 11rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.feature-list article:nth-child(2) {
+  border-top-color: var(--blue);
+}
+
+.feature-list article:nth-child(3) {
+  border-top-color: var(--amber);
+}
+
+.preview {
+  background: var(--mist);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(31, 45, 78, 0.18);
+}
+
+.dark {
+  color: #fff;
+  background: #111827;
+}
+
+.dark .eyebrow {
+  color: #61d6aa;
+}
+
+.dark p {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.flow {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 2.5rem minmax(0, 1fr) 2.5rem minmax(0, 1fr) 2.5rem minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 1.8rem;
+}
+
+.flow div {
+  min-height: 5.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.flow span {
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+}
+
+.terminal {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(17, 24, 39, 0.16);
+  background: #0f172a;
+  box-shadow: 0 24px 70px rgba(31, 45, 78, 0.16);
+}
+
+pre {
+  margin: 0;
+  padding: 1.2rem;
+  overflow-x: auto;
+}
+
+code {
+  color: #dbeafe;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 1.8rem 1rem;
+  text-align: center;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--green);
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero {
+    min-height: 84vh;
+  }
+
+  .hero-overlay {
+    padding-top: 8.5rem;
+  }
+
+  .summary-grid,
+  .split,
+  .feature-list,
+  .flow {
+    grid-template-columns: 1fr;
+  }
+
+  .flow span {
+    width: 2px;
+    height: 1.8rem;
+    justify-self: center;
+    background: linear-gradient(180deg, var(--blue), var(--green));
+  }
+}
+
+@media (max-width: 560px) {
+  nav {
+    font-size: 0.85rem;
+  }
+
+  .hero-copy {
+    font-size: 1rem;
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "route-llm-chat"
+version = "0.1.0"
+description = "A Streamlit chat app that uses RouteLLM to route prompts between GPT-4o-mini and Nebius Llama."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Tirth Rank" }]
+dependencies = [
+    "numpy<2",
+    "python-dotenv>=1.0.1,<2",
+    "routellm>=0.2.0,<0.3",
+    "streamlit>=1.37.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/tirth1263/route-llm-chat"
+Repository = "https://github.com/tirth1263/route-llm-chat"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "BLE", "E", "F", "I", "UP"]
+ignore = ["E501"]

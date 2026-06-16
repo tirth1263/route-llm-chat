@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="RouteLLM Chat routes prompts between GPT-4o-mini and Nebius Llama using RouteLLM's Model Forwarding router."
+    />
+    <title>RouteLLM Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="RouteLLM Chat home">RouteLLM Chat</a>
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/tirth1263/route-llm-chat">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="RouteLLM Chat overview">
+        <div class="hero-overlay">
+          <p class="eyebrow">Cost-aware LLM routing</p>
+          <h1>RouteLLM Chat</h1>
+          <p class="hero-copy">
+            A Streamlit chat app that automatically routes each prompt between GPT-4o-mini
+            and Nebius-hosted Llama so teams can balance quality, speed, and inference cost.
+          </p>
+          <div class="actions" aria-label="Project links">
+            <a class="button primary" href="https://github.com/tirth1263/route-llm-chat">
+              View Repository
+            </a>
+            <a class="button secondary" href="#quickstart">Start Locally</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band summary">
+        <div class="inner summary-grid">
+          <div>
+            <span class="metric-label">Router</span>
+            <strong>MF threshold 0.11593</strong>
+          </div>
+          <div>
+            <span class="metric-label">Strong model</span>
+            <strong>OpenAI GPT-4o-mini</strong>
+          </div>
+          <div>
+            <span class="metric-label">Weak model</span>
+            <strong>Nebius Llama 3.1 70B</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="band light">
+        <div class="inner split">
+          <div>
+            <p class="eyebrow">Why it matters</p>
+            <h2>One chat box, smarter model choices.</h2>
+            <p>
+              Instead of sending every request to the same model, RouteLLM Chat lets the
+              router choose the right tradeoff for each prompt. Simple questions can go to a
+              cost-effective Nebius model, while deeper reasoning and long-form work can go
+              to GPT-4o-mini.
+            </p>
+          </div>
+          <div class="feature-list">
+            <article>
+              <h3>Automatic Routing</h3>
+              <p>RouteLLM evaluates each prompt through the Model Forwarding router.</p>
+            </article>
+            <article>
+              <h3>Transparent Badges</h3>
+              <p>Every response shows which model handled the query.</p>
+            </article>
+            <article>
+              <h3>Session Controls</h3>
+              <p>Adjust API keys, threshold, temperature, and token limits in the sidebar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band preview">
+        <div class="inner">
+          <p class="eyebrow">Application preview</p>
+          <h2>Built as a real Streamlit chat experience.</h2>
+          <img
+            src="assets/app-preview.png"
+            alt="Screenshot of RouteLLM Chat showing sidebar configuration, model routing cards, example prompts, and chat input."
+          />
+        </div>
+      </section>
+
+      <section id="architecture" class="band dark">
+        <div class="inner">
+          <p class="eyebrow">Architecture</p>
+          <h2>Route once, answer with the selected provider.</h2>
+          <div class="flow" aria-label="Routing flow">
+            <div>User prompt</div>
+            <span></span>
+            <div>Streamlit UI</div>
+            <span></span>
+            <div>RouteLLM Controller</div>
+            <span></span>
+            <div>MF router</div>
+            <span></span>
+            <div>OpenAI or Nebius</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quickstart" class="band light">
+        <div class="inner split">
+          <div>
+            <p class="eyebrow">Quick Start</p>
+            <h2>Clone, configure, and run.</h2>
+            <p>
+              The repository includes the Streamlit app, dependency files, secrets template,
+              GitHub-ready README, and deployment notes.
+            </p>
+          </div>
+          <div class="terminal" aria-label="Quick start commands">
+            <pre><code>git clone https://github.com/tirth1263/route-llm-chat.git
+cd route-llm-chat
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run main.py</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built with RouteLLM, Streamlit, OpenAI, and Nebius Token Factory.
+        <a href="https://github.com/tirth1263/route-llm-chat">Explore the code</a>.
+      </p>
+    </footer>
+  </body>
+</html>
